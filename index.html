@@ -143,9 +143,17 @@
         </ul>
 
         <div class="sidebar-cms-trigger">
-          <button class="cms-portal-btn" data-open-cms-dashboard title="Developer CMS Dashboard">
+          <button class="cms-portal-btn cms-locked-only" data-open-cms-login title="Owner CMS Login">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <span>Owner CMS</span>
+          </button>
+          <button class="cms-portal-btn cms-only" data-open-cms-dashboard title="Developer CMS Dashboard">
             <ion-icon name="construct-outline"></ion-icon>
             <span>Developer CMS</span>
+          </button>
+          <button class="cms-lock-btn cms-only" data-cms-lock-btn title="Lock CMS Mode">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <span>Lock CMS</span>
           </button>
         </div>
       </div>
@@ -305,14 +313,14 @@
               </div>
               <h3 class="h3">My Skills</h3>
             </div>
-            <button class="add-cms-btn" data-open-skill-modal title="Add New Skill">
+            <button class="add-cms-btn cms-only" data-open-skill-modal title="Add New Skill">
               <ion-icon name="add-circle-outline"></ion-icon>
               <span>Add Skill</span>
             </button>
           </div>
 
           <ul class="skills-list content-card" id="skills-list-container">
-            <li class="skills-item">
+            <li class="skills-item" data-skill-id="skill-python">
               <div class="title-wrapper">
                 <h5 class="h5">Python Programming (Completed)</h5>
                 <data value="100">100%</data>
@@ -322,7 +330,7 @@
               </div>
             </li>
 
-            <li class="skills-item">
+            <li class="skills-item" data-skill-id="skill-frontend">
               <div class="title-wrapper">
                 <h5 class="h5">Frontend Web Development (Completed)</h5>
                 <data value="100">100%</data>
@@ -332,7 +340,7 @@
               </div>
             </li>
 
-            <li class="skills-item">
+            <li class="skills-item" data-skill-id="skill-c">
               <div class="title-wrapper">
                 <h5 class="h5">C Language (Completed)</h5>
                 <data value="100">100%</data>
@@ -342,7 +350,7 @@
               </div>
             </li>
 
-            <li class="skills-item">
+            <li class="skills-item" data-skill-id="skill-numpy-pandas">
               <div class="title-wrapper">
                 <h5 class="h5">NumPy & Pandas (Completed)</h5>
                 <data value="100">100%</data>
@@ -352,7 +360,7 @@
               </div>
             </li>
 
-            <li class="skills-item">
+            <li class="skills-item" data-skill-id="skill-tkinter">
               <div class="title-wrapper">
                 <h5 class="h5">Tkinter GUI Development (Completed)</h5>
                 <data value="100">100%</data>
@@ -369,7 +377,7 @@
       <article class="portfolio" data-page="projects">
         <header class="projects-header-wrapper">
           <h2 class="h2 article-title">Projects</h2>
-          <button class="add-cms-btn" data-open-project-modal title="Add New Project">
+          <button class="add-cms-btn cms-only" data-open-project-modal title="Add New Project">
             <ion-icon name="add-circle-outline"></ion-icon>
             <span>Add Project</span>
           </button>
@@ -930,10 +938,11 @@
         <span class="project-category-badge"><ion-icon name="school-outline"></ion-icon> Skill Manager</span>
       </div>
 
-      <h2 class="modal-project-title">Add New Skill</h2>
-      <p class="modal-timeline-role">Add a technical skill with a proficiency progress bar</p>
+      <h2 class="modal-project-title" id="skill-modal-title">Add New Skill</h2>
+      <p class="modal-timeline-role" id="skill-modal-subtitle">Add a technical skill with a proficiency progress bar</p>
 
       <form class="cms-form" id="form-add-skill">
+        <input type="hidden" id="skill-edit-id" value="" />
         <div class="form-group">
           <label class="form-label" for="skill-name">Skill Name *</label>
           <input type="text" id="skill-name" class="form-input" placeholder="e.g. React.js, Docker, SQL, TensorFlow" required />
@@ -955,9 +964,9 @@
         </div>
 
         <div class="modal-actions-footer" style="margin-top: 15px;">
-          <button type="submit" class="modal-btn-primary" style="flex: 1; justify-content: center;">
+          <button type="submit" class="modal-btn-primary" id="skill-submit-btn" style="flex: 1; justify-content: center;">
             <ion-icon name="add-circle-outline"></ion-icon>
-            <span>Save Skill Live</span>
+            <span id="skill-submit-label">Save Skill Live</span>
           </button>
           <button type="button" class="modal-btn-secondary" data-cms-close-btn>Cancel</button>
         </div>
@@ -976,10 +985,11 @@
         <span class="project-category-badge"><ion-icon name="folder-outline"></ion-icon> Project Manager</span>
       </div>
 
-      <h2 class="modal-project-title">Add New Project</h2>
-      <p class="modal-timeline-role">Add a complete project with qualifications, tech tags & links</p>
+      <h2 class="modal-project-title" id="project-modal-title">Add New Project</h2>
+      <p class="modal-timeline-role" id="project-modal-subtitle">Add a complete project with qualifications, tech tags & links</p>
 
       <form class="cms-form" id="form-add-project">
+        <input type="hidden" id="proj-edit-id" value="" />
         <div class="form-group">
           <label class="form-label" for="proj-title">Project Title *</label>
           <input type="text" id="proj-title" class="form-input" placeholder="e.g. Autonomous Drone Navigation" required />
@@ -992,6 +1002,16 @@
             <option value="Web Development">Web Development</option>
             <option value="IoT / Hardware">IoT / Hardware</option>
             <option value="Python Apps & Games">Python Apps & Games</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="proj-status">Project Status</label>
+          <select id="proj-status" class="form-select">
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+            <option value="Featured">Featured</option>
+            <option value="In Progress">In Progress</option>
           </select>
         </div>
 
@@ -1037,9 +1057,9 @@
         </div>
 
         <div class="modal-actions-footer" style="margin-top: 15px;">
-          <button type="submit" class="modal-btn-primary" style="flex: 1; justify-content: center;">
+          <button type="submit" class="modal-btn-primary" id="project-submit-btn" style="flex: 1; justify-content: center;">
             <ion-icon name="add-circle-outline"></ion-icon>
-            <span>Save Project Live</span>
+            <span id="project-submit-label">Save Project Live</span>
           </button>
           <button type="button" class="modal-btn-secondary" data-cms-close-btn>Cancel</button>
         </div>
@@ -1095,11 +1115,64 @@
           </button>
           <button type="button" class="modal-btn-secondary" id="btn-clear-cms-data" style="color: #EF4444; border-color: rgba(239, 68, 68, 0.4);">
             <ion-icon name="trash-outline"></ion-icon>
-            <span>Reset Local Additions</span>
+            <span>Reset Local Changes</span>
+          </button>
+          <button type="button" class="modal-btn-secondary" data-cms-lock-btn style="color: #F59E0B; border-color: rgba(245, 158, 11, 0.4);">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <span>Lock CMS</span>
           </button>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- CMS ADMIN PASSWORD MODAL -->
+  <div class="project-modal-container" id="modal-cms-login" data-cms-modal="login">
+    <div class="project-modal" style="max-width: 440px;">
+      <button class="modal-close-btn" data-cms-close-btn title="Close modal">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <div class="modal-header-meta">
+        <span class="project-category-badge"><ion-icon name="shield-half-outline"></ion-icon> Owner Access Only</span>
+      </div>
+
+      <h2 class="modal-project-title">Unlock Developer CMS</h2>
+      <p class="modal-timeline-role">Enter your owner password to enable editing, adding, and deleting portfolio items.</p>
+
+      <form class="cms-form" id="form-cms-login">
+        <div class="form-group">
+          <label class="form-label" for="cms-password-input">Owner Password *</label>
+          <div class="cms-password-wrapper">
+            <input type="password" id="cms-password-input" class="form-input" placeholder="Enter your CMS password..." autocomplete="current-password" required />
+            <button type="button" class="cms-password-toggle" id="btn-toggle-cms-password" title="Show or hide password" aria-label="Show or hide password">
+              <ion-icon name="eye-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="cms-login-alert" id="cms-login-alert" role="alert" hidden></div>
+
+        <div class="modal-actions-footer" style="margin-top: 10px;">
+          <button type="submit" class="modal-btn-primary" id="btn-cms-login-submit" style="flex: 1; justify-content: center;">
+            <ion-icon name="lock-open-outline"></ion-icon>
+            <span>Unlock CMS Mode</span>
+          </button>
+          <button type="button" class="modal-btn-secondary" data-cms-close-btn>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CMS ACTIVE BANNER (ONLY VISIBLE WHEN UNLOCKED) -->
+  <div class="cms-active-banner cms-only" id="cms-active-banner">
+    <span class="cms-active-dot"></span>
+    <span>CMS Mode Active</span>
+    <button type="button" class="cms-banner-btn" data-open-cms-dashboard title="Open CMS Dashboard">Dashboard</button>
+    <button type="button" class="cms-banner-btn cms-banner-lock" data-cms-lock-btn title="Lock CMS Mode">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+      <span>Lock</span>
+    </button>
   </div>
 
   <!-- SUCCESS TOAST NOTIFICATION -->
