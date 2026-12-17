@@ -1320,6 +1320,212 @@ article.active { display: block; }
 .sidebar-cms-trigger {
   margin-top: 15px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cms-only {
+  display: none !important;
+}
+
+body.cms-unlocked .cms-only {
+  display: flex !important;
+}
+
+body.cms-unlocked .cms-locked-only {
+  display: none !important;
+}
+
+body.cms-unlocked .add-cms-btn.cms-only {
+  display: inline-flex !important;
+}
+
+body.cms-unlocked .cms-item-actions.cms-only {
+  display: inline-flex !important;
+}
+
+.cms-lock-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ff-outfit);
+  font-size: 12px;
+  font-weight: 600;
+  color: #F59E0B;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 7px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition-1);
+}
+
+.cms-lock-btn:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #F59E0B;
+}
+
+/* Per-item Edit / Delete Controls (visible only in CMS mode) */
+.skills-item .title-wrapper {
+  gap: 10px;
+}
+
+.skill-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cms-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cms-item-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-1);
+  border: 1px solid var(--border-glass-hover);
+  background: rgba(30, 41, 59, 0.75);
+  color: var(--text-secondary);
+}
+
+.cms-item-btn.cms-edit-btn:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.cms-item-btn.cms-delete-btn:hover {
+  color: #EF4444;
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.project-cms-bar {
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.2);
+  width: 100%;
+}
+
+.project-cms-bar .cms-item-btn {
+  width: auto;
+  height: auto;
+  padding: 5px 10px;
+  gap: 5px;
+  font-family: var(--ff-outfit);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* CMS Login Modal & Floating Banner */
+.cms-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cms-password-wrapper .form-input {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.cms-password-toggle {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.cms-password-toggle:hover {
+  color: var(--accent-cyan);
+}
+
+.cms-login-alert {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #FCA5A5;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cms-active-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 240, 255, 0.15);
+  font-family: var(--ff-outfit);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cms-active-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.cms-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--accent-cyan);
+  font-family: var(--ff-outfit);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-1);
+}
+
+.cms-banner-btn:hover {
+  background: rgba(0, 240, 255, 0.22);
+}
+
+.cms-banner-btn.cms-banner-lock {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+}
+
+.cms-banner-btn.cms-banner-lock:hover {
+  background: rgba(245, 158, 11, 0.24);
 }
 
 .cms-portal-btn {
